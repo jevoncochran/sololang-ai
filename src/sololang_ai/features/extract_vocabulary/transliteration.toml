@@ -1,0 +1,18 @@
+# Transliteration guides: how the model should spell a language's words in plain ASCII.
+#
+# Keyed by language code (just the language part, lowercase: "ar", not "ar-EG").
+# A language with no entry here gets the generic fallback in prompt.py: a simple learner
+# romanization for non-Latin scripts, and nothing for languages written in Latin script.
+#
+# Bump `version` whenever you change a guide. It is recorded with every result (promptVersion),
+# so saved entries show which guide produced them.
+
+[ar]
+name = "Arabic"
+version = 1
+guide = """\
+short vowels a, i, u; long vowels aa, ee, oo; diphthongs aw and ay; heavy consonants as \
+capitals (T for ط, S for ص, D for ض, Z for ظ, H for ح); 3 for ع; kh, gh, sh, th, dh for \
+خ غ ش ث ذ; a doubled letter for a shadda; an apostrophe for a hamza in the middle or end of a \
+word, and no mark for a hamza at the start; the ending ة written as a. Write the definite \
+article as it sounds. Examples: naar, shajara, maTbakh, mustanqa3, ashjaar, safeena."""

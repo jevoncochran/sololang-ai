@@ -1,0 +1,153 @@
+{
+  "id": "swahili-greetings-notebook",
+  "description": "Handwritten notebook page of Swahili greetings, English on the left and Swahili on the right. The learner's own page, photographed at an angle. Notes and reading-confidence warnings are not part of this case.",
+  "photo": "photo.jpg",
+  "target_language": "sw",
+  "native_language": "en",
+  "categories": [
+    {
+      "id": "cat-food",
+      "name": "food"
+    },
+    {
+      "id": "cat-clothing",
+      "name": "clothing"
+    },
+    {
+      "id": "cat-geography",
+      "name": "geography"
+    },
+    {
+      "id": "cat-animals",
+      "name": "animals"
+    },
+    {
+      "id": "cat-colors",
+      "name": "colors"
+    },
+    {
+      "id": "cat-communication",
+      "name": "communication"
+    },
+    {
+      "id": "cat-travel",
+      "name": "travel"
+    },
+    {
+      "id": "cat-work",
+      "name": "work"
+    },
+    {
+      "id": "cat-family",
+      "name": "family"
+    }
+  ],
+  "expected": [
+    {
+      "target": "Asante",
+      "native": "Thank you",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Asante. Ninafuraha kukutana na wewe pia.",
+      "example_translation": "Thank you. Nice to meet you too."
+    },
+    {
+      "target": "Habari!",
+      "native": "Hi / Hello",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Habari! Habari yako?",
+      "example_translation": "Hi. How are you?"
+    },
+    {
+      "target": "Shikamoo!",
+      "native": "Hi / Hello (formal)",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Shikamoo, Bwana Mawasi! Habari yako?",
+      "example_translation": "Hello Mr. Mawasi! How are you?",
+      "note": "The page reads 'Hello - Shikamoo! (formal)'. The expected meaning adds 'Hi /' and moves '(formal)' onto the meaning."
+    },
+    {
+      "target": "Habari ya jioni!",
+      "native": "Good evening",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Habari ya jioni, mabibi na mabwana.",
+      "example_translation": "Good evening, ladies and gentlemen."
+    },
+    {
+      "target": "Kwaheri",
+      "native": "Goodbye",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "",
+      "example_translation": ""
+    },
+    {
+      "target": "Tuonane tena.",
+      "native": "See you soon",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "",
+      "example_translation": ""
+    },
+    {
+      "target": "Jina langu ni...",
+      "native": "My name is...",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Jina langu ni Jevon.",
+      "example_translation": "My name is Jevon."
+    },
+    {
+      "target": "Mimi ni...",
+      "native": "I am...",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Mimi ni Jevon.",
+      "example_translation": "I am Jevon.",
+      "note": "On the page, '- Mimi ni...' sits under 'My name is...' with no English of its own. 'I am...' is the learner's meaning for it."
+    },
+    {
+      "target": "Unatoka wapi?",
+      "native": "Where are you from?",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "",
+      "example_translation": ""
+    },
+    {
+      "target": "Ninatoka...",
+      "native": "I am from...",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Ninatoka Kenya.",
+      "example_translation": "I am from Kenya."
+    },
+    {
+      "target": "Ninafuraha kukutana na wewe",
+      "native": "Nice to meet you",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Habari, Amina. Mimi ni Jevon. Ninafuraha kukutana na wewe.",
+      "example_translation": "Hi, Amina. I am Jevon. Nice to meet you."
+    },
+    {
+      "target": "Na wewe?",
+      "native": "And you?",
+      "part_of_speech": "PHRASE",
+      "category": "communication",
+      "example_sentence": "Nzuri, asante. Na wewe?",
+      "example_translation": "I am fine, thanks. And you?"
+    },
+    {
+      "target": "Nzuri.",
+      "native": "Fine.",
+      "part_of_speech": "ADJECTIVE",
+      "category": "communication",
+      "example_sentence": "Nzuri, asante. Na wewe?",
+      "example_translation": "I am fine, thanks. And you?"
+    }
+  ]
+}
