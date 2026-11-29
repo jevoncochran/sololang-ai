@@ -18,10 +18,15 @@ class ExpectedEntry(BaseModel):
     target: str = Field(min_length=1)
     native: str = Field(min_length=1)
     part_of_speech: PartOfSpeech
-    category: str = Field(min_length=1)
+    # Empty: this case doesn't evaluate the category (for example until there are enough default
+    # categories to suggest from).
+    category: str = ""
     # Both empty when no example sentence is needed for this entry.
     example_sentence: str = ""
     example_translation: str = ""
+    # How the target term is written with Latin letters, for a language that has a transliteration
+    # scheme (Arabic). Empty: not evaluated.
+    transliteration: str = ""
     # Why this expected answer differs from what is literally on the page, if it does.
     note: str | None = None
 
@@ -40,6 +45,10 @@ class Case(BaseModel):
     def photo_path(self) -> Path:
         return CASES_DIR / self.id / self.photo
 
+    # A case can be written before its photo is added; the runner skips it until then.
+    def has_photo(self) -> bool:
+        return self.photo_path().is_file()
+
     def expected_entries(self) -> list[Expected]:
         return [
             Expected(
@@ -49,6 +58,7 @@ class Case(BaseModel):
                 category=e.category,
                 example_sentence=e.example_sentence,
                 example_translation=e.example_translation,
+                transliteration=e.transliteration,
             )
             for e in self.expected
         ]

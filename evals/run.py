@@ -37,16 +37,21 @@ def to_actual(response: ExtractVocabularyResponse) -> list[Actual]:
             category=item.suggested_category.name if item.suggested_category else None,
             example_sentence=item.example_sentence,
             example_translation=item.example_translation,
+            transliteration=item.transliteration,
         )
         for item in response.items
     ]
 
 
 async def run_case(
-    case: Case, llm: StructuredLLM, settings: Settings
+    case: Case,
+    llm: StructuredLLM,
+    settings: Settings,
+    photo: bytes | None = None,
 ) -> tuple[ExtractVocabularyResponse, CaseScore]:
+    """Reads the case's photo (or `photo`, which tests pass in) and scores the result."""
     response = await extract_vocabulary(
-        case.photo_path().read_bytes(),
+        photo if photo is not None else case.photo_path().read_bytes(),
         target_language=case.target_language,
         native_language=case.native_language,
         categories=case.categories,
@@ -83,6 +88,9 @@ def format_report(case: Case, response: ExtractVocabularyResponse, score: CaseSc
             problems.append(f"{r.actual.part_of_speech}, wanted {r.expected.part_of_speech}")
         if not r.category_ok:
             problems.append(f'category "{r.actual.category}", wanted "{r.expected.category}"')
+        if not r.transliteration_ok:
+            got, want = r.actual.transliteration, r.expected.transliteration
+            problems.append(f'transliteration "{got}", wanted "{want}"')
         if r.expected.example_sentence.strip() and not r.example_given:
             problems.append("no example sentence")
         if problems:
@@ -119,6 +127,9 @@ async def main_async(case_ids: list[str], runs: int) -> int:
     saved: list[dict[str, object]] = []
     for case_id in case_ids:
         case = load_case(case_id)
+        if not case.has_photo():
+            print(f"\n[{case_id}] skipped: no photo yet (add {case.photo_path()})")
+            continue
         for run in range(1, runs + 1):
             print(f"\n[{case_id}] run {run} of {runs} ...", file=sys.stderr)
             response, score = await run_case(case, llm, settings)
