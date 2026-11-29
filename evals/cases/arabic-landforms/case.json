@@ -1,0 +1,156 @@
+{
+  "id": "arabic-landforms",
+  "description": "Handwritten notebook page of Arabic landform words, English on the left and Arabic on the right, one pair per line. Arabic is written without vowel marks, so the transliteration matters. The category is not evaluated for this case.",
+  "photo": "photo.jpg",
+  "target_language": "ar",
+  "native_language": "en",
+  "categories": [
+    {
+      "id": "cat-food",
+      "name": "food"
+    },
+    {
+      "id": "cat-clothing",
+      "name": "clothing"
+    },
+    {
+      "id": "cat-geography",
+      "name": "geography"
+    },
+    {
+      "id": "cat-animals",
+      "name": "animals"
+    },
+    {
+      "id": "cat-colors",
+      "name": "colors"
+    },
+    {
+      "id": "cat-communication",
+      "name": "communication"
+    },
+    {
+      "id": "cat-travel",
+      "name": "travel"
+    },
+    {
+      "id": "cat-work",
+      "name": "work"
+    },
+    {
+      "id": "cat-family",
+      "name": "family"
+    }
+  ],
+  "expected": [
+    {
+      "target": "غابة",
+      "native": "forest",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "ghaaba",
+      "example_sentence": "هناك أشجار في الغابة.",
+      "example_translation": "There are trees in the forest."
+    },
+    {
+      "target": "وادي",
+      "native": "valley",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "waadee",
+      "example_sentence": "هناك وادٍ بين الجبال.",
+      "example_translation": "There is a valley between the mountains.",
+      "note": "After 'there is', a valley is written وادٍ (no final ya), so the example sentence uses that form of the word. The check for 'the example uses the entry' allows a word to change its ending."
+    },
+    {
+      "target": "مستنقع",
+      "native": "swamp",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "mustanqa3",
+      "example_sentence": "في فلوريدا مستنقعات كثيرة.",
+      "example_translation": "There are a lot of swamps in Florida."
+    },
+    {
+      "target": "بحر",
+      "native": "sea",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "baHr",
+      "example_sentence": "هناك سفينة في البحر.",
+      "example_translation": "There is a ship in the sea."
+    },
+    {
+      "target": "بحيرة",
+      "native": "lake",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "buHayra",
+      "example_sentence": "هناك تمساح في البحيرة.",
+      "example_translation": "There is an alligator in the lake."
+    },
+    {
+      "target": "شاطئ",
+      "native": "beach",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "shaaTi'",
+      "example_sentence": "هناك رمل على الشاطئ.",
+      "example_translation": "There is sand on the beach."
+    },
+    {
+      "target": "جزيرة",
+      "native": "island",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "jazeera",
+      "example_sentence": "هناك أشجار جوز الهند في الجزيرة.",
+      "example_translation": "There are coconut trees on the island."
+    },
+    {
+      "target": "خليج",
+      "native": "bay",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "khaleej",
+      "example_sentence": "هناك جسور في الخليج.",
+      "example_translation": "There are bridges in the bay."
+    },
+    {
+      "target": "نهر",
+      "native": "river",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "nahr",
+      "example_sentence": "نهر النيل في مصر.",
+      "example_translation": "The Nile River is in Egypt."
+    },
+    {
+      "target": "شلال",
+      "native": "waterfall",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "shallaal",
+      "example_sentence": "",
+      "example_translation": ""
+    },
+    {
+      "target": "صحراء",
+      "native": "desert",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "SaHraa'",
+      "example_sentence": "هناك رمل في الصحراء.",
+      "example_translation": "There is sand in the desert."
+    },
+    {
+      "target": "بركان",
+      "native": "volcano",
+      "part_of_speech": "NOUN",
+      "category": "",
+      "transliteration": "burkaan",
+      "example_sentence": "هناك نار في البركان.",
+      "example_translation": "There is fire in a volcano."
+    }
+  ]
+}

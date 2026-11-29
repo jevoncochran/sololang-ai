@@ -5,7 +5,8 @@ was it read correctly, is the meaning close, is the part of speech and category 
 example sentence use the entry and come with a translation. Whether an example sentence is
 *good* Swahili (or Arabic, ...) is for a person to judge, so the runner prints those for reading.
 
-Category names must match exactly, including being all lowercase.
+Category names must match exactly, including being all lowercase. An entry that expects no
+category (or no transliteration) is simply not scored on that.
 Notes and reading-confidence warnings are deliberately not scored.
 """
 
@@ -32,6 +33,26 @@ def similarity(a: str, b: str) -> float:
     return SequenceMatcher(None, normalize(a), normalize(b)).ratio()
 
 
+# A word in a sentence this similar to a term counts as that term in another form: Arabic and
+# many other languages change a word's ending to fit the sentence.
+WORD_FORM_CLOSE = 0.8
+
+
+def uses_entry(term: str, sentence: str) -> bool:
+    """Whether the sentence contains the term, allowing the word to change form."""
+    key = normalize(term)
+    if not key:
+        return False
+    text = normalize(sentence)
+    if key in text:
+        return True
+    words = text.split()
+    return all(
+        any(SequenceMatcher(None, part, word).ratio() >= WORD_FORM_CLOSE for word in words)
+        for part in key.split()
+    )
+
+
 @dataclass(frozen=True)
 class Expected:
     target: str
@@ -40,6 +61,9 @@ class Expected:
     category: str
     example_sentence: str  # in the target language; empty means no example is needed
     example_translation: str  # the same sentence in the native language
+    # How the target term is written with Latin letters. Empty means it isn't evaluated (for a
+    # language already written in Latin script, nothing is expected).
+    transliteration: str = ""
 
 
 @dataclass(frozen=True)
@@ -50,6 +74,7 @@ class Actual:
     category: str | None
     example_sentence: str
     example_translation: str
+    transliteration: str = ""
 
 
 @dataclass(frozen=True)
@@ -60,7 +85,10 @@ class EntryResult:
     exact_term: bool
     meaning_ok: bool
     part_of_speech_ok: bool
+    # True when the expected entry names no category: it isn't evaluated.
     category_ok: bool
+    # True when the expected entry gives no transliteration: it isn't evaluated.
+    transliteration_ok: bool
     # Only meaningful when the expected entry has an example sentence.
     example_given: bool
 
@@ -123,7 +151,17 @@ def score_case(expected: list[Expected], actual: list[Actual]) -> CaseScore:
     for ei, entry in enumerate(expected):
         if ei not in matched:
             results.append(
-                EntryResult(entry, None, 0.0, False, False, False, False, example_given=False)
+                EntryResult(
+                    entry,
+                    None,
+                    0.0,
+                    False,
+                    False,
+                    False,
+                    False,
+                    False,
+                    example_given=False,
+                )
             )
             continue
         ai, term_similarity = matched[ei]
@@ -138,8 +176,15 @@ def score_case(expected: list[Expected], actual: list[Actual]) -> CaseScore:
                 part_of_speech_ok=entry.part_of_speech == got.part_of_speech,
                 # Exact on purpose: category names are always lowercase, so "Communication" is
                 # wrong even though it names the right category.
-                category_ok=got.category is not None
-                and " ".join(got.category.split()) == " ".join(entry.category.split()),
+                category_ok=not entry.category
+                or (
+                    got.category is not None
+                    and " ".join(got.category.split()) == " ".join(entry.category.split())
+                ),
+                # Exact, including capitals: in the transliteration scheme a capital is a heavy
+                # consonant, so "Sahra" and "sahra" are different spellings.
+                transliteration_ok=not entry.transliteration
+                or got.transliteration.strip() == entry.transliteration.strip(),
                 example_given=bool(got.example_sentence.strip()),
             )
         )
@@ -152,11 +197,11 @@ def score_case(expected: list[Expected], actual: list[Actual]) -> CaseScore:
     produced += [a for a in extra if a.example_sentence.strip()]
 
     example_problems: list[tuple[str, str]] = []
-    uses_entry = 0
+    examples_using_entry = 0
     has_translation = 0
     for a in produced:
-        if normalize(a.target) and normalize(a.target) in normalize(a.example_sentence):
-            uses_entry += 1
+        if uses_entry(a.target, a.example_sentence):
+            examples_using_entry += 1
         else:
             example_problems.append((a.target, "example sentence does not use the entry"))
         if a.example_translation.strip():
@@ -174,7 +219,18 @@ def score_case(expected: list[Expected], actual: list[Actual]) -> CaseScore:
         Metric("terms read exactly", sum(r.exact_term for r in found), len(expected), 0.8),
         Metric("meaning correct", sum(r.meaning_ok for r in found), len(found), 0.85),
         Metric("part of speech", sum(r.part_of_speech_ok for r in found), len(found), 0.85),
-        Metric("category", sum(r.category_ok for r in found), len(found), 0.8),
+        Metric(
+            "transliteration",
+            sum(r.transliteration_ok for r in found if r.expected.transliteration),
+            sum(1 for r in found if r.expected.transliteration),
+            0.7,
+        ),
+        Metric(
+            "category",
+            sum(r.category_ok for r in found if r.expected.category),
+            sum(1 for r in found if r.expected.category),
+            0.8,
+        ),
         Metric(
             "category names lowercase",
             sum(name == name.lower() for name in category_names),
@@ -187,7 +243,7 @@ def score_case(expected: list[Expected], actual: list[Actual]) -> CaseScore:
             len(wants_example),
             0.8,
         ),
-        Metric("examples use the entry", uses_entry, len(produced), 0.9),
+        Metric("examples use the entry", examples_using_entry, len(produced), 0.9),
         Metric("examples have a translation", has_translation, len(produced), 0.95),
     ]
     return CaseScore(

@@ -1,8 +1,12 @@
 """Tests for the eval harness itself. These run offline: no model is called."""
 
+import io
+
+from PIL import Image
+
 from evals.cases import all_case_ids, load_case
 from evals.run import run_case
-from evals.scoring import Actual, CaseScore, Expected, normalize, score_case
+from evals.scoring import Actual, CaseScore, Expected, normalize, score_case, uses_entry
 from sololang_ai.common import PartOfSpeech
 from sololang_ai.config import Settings
 from sololang_ai.features.extract_vocabulary.schemas import PageReading
@@ -169,12 +173,21 @@ def test_a_placeholder_entry_is_found_inside_its_example() -> None:
 # ---- the Swahili notebook case ----
 
 
-def test_the_case_files_load_and_the_photo_exists() -> None:
+def test_the_case_files_load_and_any_photo_is_a_readable_image() -> None:
     assert "swahili-greetings-notebook" in all_case_ids()
+    assert "arabic-landforms" in all_case_ids()
     for case_id in all_case_ids():
         case = load_case(case_id)
-        assert case.photo_path().is_file()
         assert case.expected
+        # A case can be written before its photo is added; the runner skips it until then.
+        if case.has_photo():
+            with Image.open(case.photo_path()) as image:
+                image.verify()
+
+
+def test_a_case_without_a_photo_is_reported_as_having_none() -> None:
+    case = load_case("arabic-landforms").model_copy(update={"photo": "not-there.jpg"})
+    assert not case.has_photo()
 
 
 def test_every_gold_example_uses_its_entry_and_comes_as_a_pair() -> None:
@@ -183,7 +196,7 @@ def test_every_gold_example_uses_its_entry_and_comes_as_a_pair() -> None:
             has_sentence = bool(entry.example_sentence.strip())
             assert has_sentence == bool(entry.example_translation.strip()), entry.target
             if has_sentence:
-                assert normalize(entry.target) in normalize(entry.example_sentence), entry.target
+                assert uses_entry(entry.target, entry.example_sentence), entry.target
 
 
 async def test_the_gold_answer_scores_perfectly_through_the_real_pipeline(
@@ -211,3 +224,105 @@ async def test_the_gold_answer_scores_perfectly_through_the_real_pipeline(
     assert response.meta.prompt_version == "extract-vocabulary/v5"
     # The learner's own categories were passed to the model.
     assert "communication" in str(llm.calls[0]["user"])
+
+
+# ---- cases that don't evaluate everything ----
+
+
+def test_an_entry_with_no_expected_category_is_not_scored_on_category() -> None:
+    score = score_case([expected(category="")], [actual(category="anything at all")])
+    assert metric("category", score) == (0, 0)
+    # Nor is it reported as a problem entry by entry.
+    assert score.results[0].category_ok is True
+    assert score.ok
+
+
+def test_category_names_must_still_be_lowercase_when_no_category_is_expected() -> None:
+    score = score_case([expected(category="")], [actual(category="Geography")])
+    assert metric("category names lowercase", score) == (0, 1)
+    assert not score.ok
+
+
+def test_transliteration_must_match_exactly_including_capitals() -> None:
+    wanted = Expected("صحراء", "desert", "NOUN", "", "", "", "SaHraa'")
+    right = score_case([wanted], [Actual("صحراء", "desert", "NOUN", None, "", "", "SaHraa'")])
+    lower = score_case([wanted], [Actual("صحراء", "desert", "NOUN", None, "", "", "sahraa'")])
+    assert metric("transliteration", right) == (1, 1)
+    assert metric("transliteration", lower) == (0, 1)
+
+
+def test_no_expected_transliteration_means_it_is_not_scored() -> None:
+    score = score_case([expected()], [actual()])
+    assert metric("transliteration", score) == (0, 0)
+
+
+# ---- the Arabic landforms case ----
+
+
+def test_every_gold_transliteration_is_plain_ascii() -> None:
+    for entry in load_case("arabic-landforms").expected:
+        assert entry.transliteration.isascii(), entry.target
+        assert entry.transliteration.strip() == entry.transliteration
+
+
+def test_the_arabic_case_does_not_evaluate_the_category() -> None:
+    assert all(not e.category for e in load_case("arabic-landforms").expected)
+
+
+def test_the_valley_example_uses_the_form_the_word_takes_after_there_is() -> None:
+    valley = next(e for e in load_case("arabic-landforms").expected if e.native == "valley")
+    assert valley.target == "وادي"
+    assert "وادٍ" in valley.example_sentence  # no final ya
+    assert uses_entry(valley.target, valley.example_sentence)
+
+
+async def test_the_arabic_gold_answer_scores_perfectly_through_the_real_pipeline(
+    settings: Settings,
+) -> None:
+    case = load_case("arabic-landforms")
+    items = [
+        make_item(
+            target_term=e.target,
+            native_term=e.native,
+            transliteration=e.transliteration,
+            part_of_speech=PartOfSpeech(e.part_of_speech),
+            example_sentence=e.example_sentence,
+            example_translation=e.example_translation,
+        )
+        for e in case.expected
+    ]
+    llm = FakeLLM(PageReading(items=items, page_notes=None))
+    # The photo isn't read in this test (the model is faked), so any small image will do.
+    buffer = io.BytesIO()
+    Image.new("RGB", (40, 20), "white").save(buffer, format="PNG")
+
+    response, score = await run_case(case, llm, settings, photo=buffer.getvalue())
+
+    assert score.ok, [(m.name, m.passed, m.total) for m in score.metrics if not m.ok]
+    assert [m.rate for m in score.metrics] == [1.0] * len(score.metrics)
+    # The Arabic transliteration guide, not the generic fallback, is what the model was given.
+    assert "heavy consonants as capitals" in str(llm.calls[0]["system"])
+    assert response.meta.prompt_version.endswith("+ar.1")
+
+
+# ---- does the example use the entry? ----
+
+
+def test_a_word_may_change_its_ending_in_a_sentence() -> None:
+    assert uses_entry("وادي", "هناك وادٍ بين الجبال.")  # valley after "there is"
+    assert uses_entry("مستنقع", "في فلوريدا مستنقعات كثيرة.")  # swamps
+    assert uses_entry("بحر", "هناك سفينة في البحر.")  # with "the"
+
+
+def test_an_unrelated_sentence_does_not_use_the_entry() -> None:
+    assert not uses_entry("وادي", "هناك سفينة في البحر.")
+    assert not uses_entry("kitabu", "Asante sana.")
+
+
+def test_a_phrase_is_found_word_by_word() -> None:
+    assert uses_entry("Jina langu ni...", "Jina langu ni Jevon.")
+    assert not uses_entry("Habari ya jioni", "Asante sana.")
+
+
+def test_an_empty_term_is_never_used() -> None:
+    assert not uses_entry("", "anything")
