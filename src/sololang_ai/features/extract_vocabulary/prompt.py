@@ -8,7 +8,7 @@ from .transliteration import TransliterationGuide, get_guide, language_key
 # language's transliteration guide is tracked separately, by that guide's own version.
 # The full version is returned to the server and stored with generated content so results stay
 # reproducible.
-PROMPT_VERSION = "extract-vocabulary/v5"
+PROMPT_VERSION = "extract-vocabulary/v6"
 
 _BASE_PROMPT = """\
 You read a photo of a language learner's study material and turn the vocabulary in it into \
@@ -51,6 +51,10 @@ example where it would add nothing.
 - example_translation: the example_sentence translated into the native language, in natural \
 wording that a beginner can follow. If the page already shows a translation of the example, \
 transcribe it. If example_sentence is empty, this is empty too.
+- Choosing a category: existing_categories lists the learner's categories. Some have a \
+description saying what belongs in that category and what does not. Follow the description over \
+your own guess from the name, especially when two categories seem to overlap: it tells you which \
+one an entry belongs in. Pick the one category that fits best, and only when one clearly fits.
 - Category names are always lowercase. When you suggest a new category, write it in lowercase, \
 for example "basic phrases and greetings".
 """
@@ -84,6 +88,15 @@ def prompt_version(target_language: str) -> str:
     return f"{PROMPT_VERSION}+{language_key(target_language)}.{guide.version}"
 
 
+def _category_for_model(category: CategoryRef) -> dict[str, str]:
+    """A category as the model sees it. The description is left out when there is none, so the
+    learner's own categories look exactly as they did before descriptions existed."""
+    entry = {"id": category.id, "name": category.name}
+    if category.description:
+        entry["description"] = category.description
+    return entry
+
+
 def build_user_message(
     *, target_language: str, native_language: str, categories: Sequence[CategoryRef] = ()
 ) -> str:
@@ -91,7 +104,7 @@ def build_user_message(
         {
             "target_language": target_language,
             "native_language": native_language,
-            "existing_categories": [{"id": c.id, "name": c.name} for c in categories],
+            "existing_categories": [_category_for_model(c) for c in categories],
             "task": "Read the vocabulary list in the attached photo.",
         },
         ensure_ascii=False,

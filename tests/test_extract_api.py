@@ -52,7 +52,7 @@ def test_returns_camel_case_items_with_meta(
     assert first["confidence"] == "HIGH"
     assert first["warnings"] == []
     assert data["pageNotes"] == "One entry at the bottom was too faint to read."
-    assert data["meta"] == {"model": "test-model", "promptVersion": "extract-vocabulary/v5+ar.1"}
+    assert data["meta"] == {"model": "test-model", "promptVersion": "extract-vocabulary/v6+ar.1"}
 
 
 def test_model_receives_a_prepared_jpeg_and_the_language_codes(
