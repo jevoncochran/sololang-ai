@@ -1,45 +1,154 @@
 {
   "id": "arabic-landforms",
-  "description": "Handwritten notebook page of Arabic landform words, English on the left and Arabic on the right, one pair per line. Arabic is written without vowel marks, so the transliteration matters. The category is not evaluated for this case.",
+  "description": "Handwritten notebook page of Arabic landform words, English on the left and Arabic on the right, one pair per line. Arabic is written without vowel marks, so the transliteration matters. Categories are scored, except for forest, which could go in nature or geography.",
   "photo": "photo.jpg",
   "target_language": "ar",
   "native_language": "en",
   "categories": [
     {
-      "id": "cat-food",
-      "name": "food"
+      "id": "cat-basic-phrases-and-greetings",
+      "name": "basic phrases and greetings",
+      "description": "Everyday set phrases: greetings, goodbyes, thanks, apologies, introductions, and polite expressions."
     },
     {
-      "id": "cat-clothing",
-      "name": "clothing"
+      "id": "cat-question-words",
+      "name": "question words",
+      "description": "Words used to ask questions: who, what, where, when, why, how, which."
     },
     {
-      "id": "cat-geography",
-      "name": "geography"
+      "id": "cat-numbers",
+      "name": "numbers",
+      "description": "Counting numbers, ordinals, fractions, and quantities."
     },
     {
-      "id": "cat-animals",
-      "name": "animals"
+      "id": "cat-time-and-dates",
+      "name": "time and dates",
+      "description": "Clock time, days, months, seasons, years, and words about when or how often."
     },
     {
-      "id": "cat-colors",
-      "name": "colors"
-    },
-    {
-      "id": "cat-communication",
-      "name": "communication"
-    },
-    {
-      "id": "cat-travel",
-      "name": "travel"
-    },
-    {
-      "id": "cat-work",
-      "name": "work"
+      "id": "cat-daily-routines",
+      "name": "daily routines",
+      "description": "Everyday activities and habits: waking up, getting dressed, commuting, chores, going to bed."
     },
     {
       "id": "cat-family",
-      "name": "family"
+      "name": "family",
+      "description": "Relatives and family relationships: parents, siblings, spouse, in-laws, children."
+    },
+    {
+      "id": "cat-describing-people",
+      "name": "describing people",
+      "description": "Appearance and personality: tall, kind, funny, young, old, shy."
+    },
+    {
+      "id": "cat-emotions-and-feelings",
+      "name": "emotions and feelings",
+      "description": "Moods and emotional states: happy, sad, angry, afraid, tired, excited."
+    },
+    {
+      "id": "cat-body-and-health",
+      "name": "body and health",
+      "description": "Body parts, illness, symptoms, medicine, doctors and hospitals, fitness."
+    },
+    {
+      "id": "cat-occupations",
+      "name": "occupations",
+      "description": "Jobs and professions and work-related words: doctor, teacher, salary, office, boss."
+    },
+    {
+      "id": "cat-food",
+      "name": "food",
+      "description": "Things to eat: dishes, ingredients, fruit, vegetables, meat, cooking, restaurants. Not drinks."
+    },
+    {
+      "id": "cat-drinks",
+      "name": "drinks",
+      "description": "Things to drink: water, tea, coffee, juice, soft drinks, alcohol."
+    },
+    {
+      "id": "cat-clothing",
+      "name": "clothing",
+      "description": "Clothes, shoes, accessories, and fabrics."
+    },
+    {
+      "id": "cat-home-and-household",
+      "name": "home and household",
+      "description": "Rooms, furniture, appliances, household objects, and chores around the home."
+    },
+    {
+      "id": "cat-colors",
+      "name": "colors",
+      "description": "Color names and shades."
+    },
+    {
+      "id": "cat-shopping-and-money",
+      "name": "shopping and money",
+      "description": "Stores, buying and selling, prices, banking, currency, and payment."
+    },
+    {
+      "id": "cat-technology",
+      "name": "technology",
+      "description": "Computers, phones, the internet, apps, and electronic devices."
+    },
+    {
+      "id": "cat-weather",
+      "name": "weather",
+      "description": "Weather conditions and climate: rain, wind, hot, cold, storm, temperature."
+    },
+    {
+      "id": "cat-nature",
+      "name": "nature",
+      "description": "Plants, trees, flowers, forests, and the natural environment. Landforms go in geography, and creatures go in animals."
+    },
+    {
+      "id": "cat-animals",
+      "name": "animals",
+      "description": "Animals, birds, insects, fish, and other creatures, including pets and wildlife."
+    },
+    {
+      "id": "cat-geography",
+      "name": "geography",
+      "description": "Landforms and physical features only: mountains, rivers, deserts, seas, islands, valleys. Countries, languages, and peoples go in languages and countries."
+    },
+    {
+      "id": "cat-languages-and-countries",
+      "name": "languages and countries",
+      "description": "Political and cultural designations only: countries, languages, nationalities, and ethnicities. Landforms and physical features go in geography."
+    },
+    {
+      "id": "cat-places-and-directions",
+      "name": "places and directions",
+      "description": "Buildings and places in a town or city, and directions and location words: left, right, near, far, behind."
+    },
+    {
+      "id": "cat-travel",
+      "name": "travel",
+      "description": "Trips and tourism: airports, hotels, tickets, passports, sightseeing, luggage. Vehicles go in transportation."
+    },
+    {
+      "id": "cat-transportation",
+      "name": "transportation",
+      "description": "Vehicles and ways of getting around: car, bus, train, plane, driving, traffic. Trip-related words go in travel."
+    },
+    {
+      "id": "cat-school-and-education",
+      "name": "school and education",
+      "description": "Schools and studying: classes, subjects, exams, teachers, students."
+    },
+    {
+      "id": "cat-hobbies-and-entertainment",
+      "name": "hobbies and entertainment",
+      "description": "Sports, games, music, film, books, art, and other free-time activities."
+    },
+    {
+      "id": "cat-politics",
+      "name": "politics",
+      "description": "Government, elections, law, political parties, rights, and political institutions and events."
+    },
+    {
+      "id": "cat-religion",
+      "name": "religion",
+      "description": "Religious terms and practices: faiths, worship, holidays, scripture, religious figures and places."
     }
   ],
   "expected": [
@@ -50,13 +159,14 @@
       "category": "",
       "transliteration": "ghaaba",
       "example_sentence": "هناك أشجار في الغابة.",
-      "example_translation": "There are trees in the forest."
+      "example_translation": "There are trees in the forest.",
+      "note": "Not scored on category: the nature description lists forests, while the page is a list of landforms, so either geography or nature is defensible."
     },
     {
       "target": "وادي",
       "native": "valley",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "waadee",
       "example_sentence": "هناك وادٍ بين الجبال.",
       "example_translation": "There is a valley between the mountains.",
@@ -66,7 +176,7 @@
       "target": "مستنقع",
       "native": "swamp",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "mustanqa3",
       "example_sentence": "في فلوريدا مستنقعات كثيرة.",
       "example_translation": "There are a lot of swamps in Florida."
@@ -75,7 +185,7 @@
       "target": "بحر",
       "native": "sea",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "baHr",
       "example_sentence": "هناك سفينة في البحر.",
       "example_translation": "There is a ship in the sea."
@@ -84,7 +194,7 @@
       "target": "بحيرة",
       "native": "lake",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "buHayra",
       "example_sentence": "هناك تمساح في البحيرة.",
       "example_translation": "There is an alligator in the lake."
@@ -93,7 +203,7 @@
       "target": "شاطئ",
       "native": "beach",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "shaaTi'",
       "example_sentence": "هناك رمل على الشاطئ.",
       "example_translation": "There is sand on the beach."
@@ -102,7 +212,7 @@
       "target": "جزيرة",
       "native": "island",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "jazeera",
       "example_sentence": "هناك أشجار جوز الهند في الجزيرة.",
       "example_translation": "There are coconut trees on the island."
@@ -111,7 +221,7 @@
       "target": "خليج",
       "native": "bay",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "khaleej",
       "example_sentence": "هناك جسور في الخليج.",
       "example_translation": "There are bridges in the bay."
@@ -120,7 +230,7 @@
       "target": "نهر",
       "native": "river",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "nahr",
       "example_sentence": "نهر النيل في مصر.",
       "example_translation": "The Nile River is in Egypt."
@@ -129,7 +239,7 @@
       "target": "شلال",
       "native": "waterfall",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "shallaal",
       "example_sentence": "",
       "example_translation": ""
@@ -138,7 +248,7 @@
       "target": "صحراء",
       "native": "desert",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "SaHraa'",
       "example_sentence": "هناك رمل في الصحراء.",
       "example_translation": "There is sand in the desert."
@@ -147,7 +257,7 @@
       "target": "بركان",
       "native": "volcano",
       "part_of_speech": "NOUN",
-      "category": "",
+      "category": "geography",
       "transliteration": "burkaan",
       "example_sentence": "هناك نار في البركان.",
       "example_translation": "There is fire in a volcano."

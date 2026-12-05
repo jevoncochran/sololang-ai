@@ -6,40 +6,149 @@
   "native_language": "en",
   "categories": [
     {
-      "id": "cat-food",
-      "name": "food"
+      "id": "cat-basic-phrases-and-greetings",
+      "name": "basic phrases and greetings",
+      "description": "Everyday set phrases: greetings, goodbyes, thanks, apologies, introductions, and polite expressions."
     },
     {
-      "id": "cat-clothing",
-      "name": "clothing"
+      "id": "cat-question-words",
+      "name": "question words",
+      "description": "Words used to ask questions: who, what, where, when, why, how, which."
     },
     {
-      "id": "cat-geography",
-      "name": "geography"
+      "id": "cat-numbers",
+      "name": "numbers",
+      "description": "Counting numbers, ordinals, fractions, and quantities."
     },
     {
-      "id": "cat-animals",
-      "name": "animals"
+      "id": "cat-time-and-dates",
+      "name": "time and dates",
+      "description": "Clock time, days, months, seasons, years, and words about when or how often."
     },
     {
-      "id": "cat-colors",
-      "name": "colors"
-    },
-    {
-      "id": "cat-communication",
-      "name": "communication"
-    },
-    {
-      "id": "cat-travel",
-      "name": "travel"
-    },
-    {
-      "id": "cat-work",
-      "name": "work"
+      "id": "cat-daily-routines",
+      "name": "daily routines",
+      "description": "Everyday activities and habits: waking up, getting dressed, commuting, chores, going to bed."
     },
     {
       "id": "cat-family",
-      "name": "family"
+      "name": "family",
+      "description": "Relatives and family relationships: parents, siblings, spouse, in-laws, children."
+    },
+    {
+      "id": "cat-describing-people",
+      "name": "describing people",
+      "description": "Appearance and personality: tall, kind, funny, young, old, shy."
+    },
+    {
+      "id": "cat-emotions-and-feelings",
+      "name": "emotions and feelings",
+      "description": "Moods and emotional states: happy, sad, angry, afraid, tired, excited."
+    },
+    {
+      "id": "cat-body-and-health",
+      "name": "body and health",
+      "description": "Body parts, illness, symptoms, medicine, doctors and hospitals, fitness."
+    },
+    {
+      "id": "cat-occupations",
+      "name": "occupations",
+      "description": "Jobs and professions and work-related words: doctor, teacher, salary, office, boss."
+    },
+    {
+      "id": "cat-food",
+      "name": "food",
+      "description": "Things to eat: dishes, ingredients, fruit, vegetables, meat, cooking, restaurants. Not drinks."
+    },
+    {
+      "id": "cat-drinks",
+      "name": "drinks",
+      "description": "Things to drink: water, tea, coffee, juice, soft drinks, alcohol."
+    },
+    {
+      "id": "cat-clothing",
+      "name": "clothing",
+      "description": "Clothes, shoes, accessories, and fabrics."
+    },
+    {
+      "id": "cat-home-and-household",
+      "name": "home and household",
+      "description": "Rooms, furniture, appliances, household objects, and chores around the home."
+    },
+    {
+      "id": "cat-colors",
+      "name": "colors",
+      "description": "Color names and shades."
+    },
+    {
+      "id": "cat-shopping-and-money",
+      "name": "shopping and money",
+      "description": "Stores, buying and selling, prices, banking, currency, and payment."
+    },
+    {
+      "id": "cat-technology",
+      "name": "technology",
+      "description": "Computers, phones, the internet, apps, and electronic devices."
+    },
+    {
+      "id": "cat-weather",
+      "name": "weather",
+      "description": "Weather conditions and climate: rain, wind, hot, cold, storm, temperature."
+    },
+    {
+      "id": "cat-nature",
+      "name": "nature",
+      "description": "Plants, trees, flowers, forests, and the natural environment. Landforms go in geography, and creatures go in animals."
+    },
+    {
+      "id": "cat-animals",
+      "name": "animals",
+      "description": "Animals, birds, insects, fish, and other creatures, including pets and wildlife."
+    },
+    {
+      "id": "cat-geography",
+      "name": "geography",
+      "description": "Landforms and physical features only: mountains, rivers, deserts, seas, islands, valleys. Countries, languages, and peoples go in languages and countries."
+    },
+    {
+      "id": "cat-languages-and-countries",
+      "name": "languages and countries",
+      "description": "Political and cultural designations only: countries, languages, nationalities, and ethnicities. Landforms and physical features go in geography."
+    },
+    {
+      "id": "cat-places-and-directions",
+      "name": "places and directions",
+      "description": "Buildings and places in a town or city, and directions and location words: left, right, near, far, behind."
+    },
+    {
+      "id": "cat-travel",
+      "name": "travel",
+      "description": "Trips and tourism: airports, hotels, tickets, passports, sightseeing, luggage. Vehicles go in transportation."
+    },
+    {
+      "id": "cat-transportation",
+      "name": "transportation",
+      "description": "Vehicles and ways of getting around: car, bus, train, plane, driving, traffic. Trip-related words go in travel."
+    },
+    {
+      "id": "cat-school-and-education",
+      "name": "school and education",
+      "description": "Schools and studying: classes, subjects, exams, teachers, students."
+    },
+    {
+      "id": "cat-hobbies-and-entertainment",
+      "name": "hobbies and entertainment",
+      "description": "Sports, games, music, film, books, art, and other free-time activities."
+    },
+    {
+      "id": "cat-politics",
+      "name": "politics",
+      "description": "Government, elections, law, political parties, rights, and political institutions and events."
+    },
+    {
+      "id": "cat-religion",
+      "name": "religion",
+      "description": "Religious terms and practices: faiths, worship, holidays, scripture, religious figures and places."
     }
   ],
   "expected": [
@@ -47,7 +156,7 @@
       "target": "Asante",
       "native": "Thank you",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Asante. Ninafuraha kukutana na wewe pia.",
       "example_translation": "Thank you. Nice to meet you too."
     },
@@ -55,7 +164,7 @@
       "target": "Habari!",
       "native": "Hi / Hello",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Habari! Habari yako?",
       "example_translation": "Hi. How are you?"
     },
@@ -63,7 +172,7 @@
       "target": "Shikamoo!",
       "native": "Hi / Hello (formal)",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Shikamoo, Bwana Mawasi! Habari yako?",
       "example_translation": "Hello Mr. Mawasi! How are you?",
       "note": "The page reads 'Hello - Shikamoo! (formal)'. The expected meaning adds 'Hi /' and moves '(formal)' onto the meaning."
@@ -72,7 +181,7 @@
       "target": "Habari ya jioni!",
       "native": "Good evening",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Habari ya jioni, mabibi na mabwana.",
       "example_translation": "Good evening, ladies and gentlemen."
     },
@@ -80,7 +189,7 @@
       "target": "Kwaheri",
       "native": "Goodbye",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "",
       "example_translation": ""
     },
@@ -88,7 +197,7 @@
       "target": "Tuonane tena.",
       "native": "See you soon",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "",
       "example_translation": ""
     },
@@ -96,7 +205,7 @@
       "target": "Jina langu ni...",
       "native": "My name is...",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Jina langu ni Jevon.",
       "example_translation": "My name is Jevon."
     },
@@ -104,7 +213,7 @@
       "target": "Mimi ni...",
       "native": "I am...",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Mimi ni Jevon.",
       "example_translation": "I am Jevon.",
       "note": "On the page, '- Mimi ni...' sits under 'My name is...' with no English of its own. 'I am...' is the learner's meaning for it."
@@ -113,7 +222,7 @@
       "target": "Unatoka wapi?",
       "native": "Where are you from?",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "",
       "example_translation": ""
     },
@@ -121,7 +230,7 @@
       "target": "Ninatoka...",
       "native": "I am from...",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Ninatoka Kenya.",
       "example_translation": "I am from Kenya."
     },
@@ -129,7 +238,7 @@
       "target": "Ninafuraha kukutana na wewe",
       "native": "Nice to meet you",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Habari, Amina. Mimi ni Jevon. Ninafuraha kukutana na wewe.",
       "example_translation": "Hi, Amina. I am Jevon. Nice to meet you."
     },
@@ -137,7 +246,7 @@
       "target": "Na wewe?",
       "native": "And you?",
       "part_of_speech": "PHRASE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Nzuri, asante. Na wewe?",
       "example_translation": "I am fine, thanks. And you?"
     },
@@ -145,7 +254,7 @@
       "target": "Nzuri.",
       "native": "Fine.",
       "part_of_speech": "ADJECTIVE",
-      "category": "communication",
+      "category": "basic phrases and greetings",
       "example_sentence": "Nzuri, asante. Na wewe?",
       "example_translation": "I am fine, thanks. And you?"
     }

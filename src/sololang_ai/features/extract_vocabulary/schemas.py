@@ -75,6 +75,9 @@ class CategoryRef(BaseModel):
 
     id: str = Field(min_length=1, max_length=64)
     name: str = Field(min_length=1, max_length=100)
+    # What belongs in the category, and what does not. Sent for the app's default categories; the
+    # learner's own categories have none.
+    description: str | None = Field(default=None, max_length=300)
 
 
 class SuggestedCategory(CamelModel):

@@ -1,6 +1,7 @@
 """Tests for the eval harness itself. These run offline: no model is called."""
 
 import io
+import json
 
 from PIL import Image
 
@@ -221,9 +222,17 @@ async def test_the_gold_answer_scores_perfectly_through_the_real_pipeline(
 
     assert score.ok, [(m.name, m.passed, m.total) for m in score.metrics if not m.ok]
     assert [m.rate for m in score.metrics] == [1.0] * len(score.metrics)
-    assert response.meta.prompt_version == "extract-vocabulary/v5"
-    # The learner's own categories were passed to the model.
-    assert "communication" in str(llm.calls[0]["user"])
+    assert response.meta.prompt_version == "extract-vocabulary/v6"
+    # The learner's categories were passed to the model, with the descriptions that tell the
+    # overlapping ones apart.
+    sent = json.loads(str(llm.calls[0]["user"]))["existing_categories"]
+    by_name = {c["name"]: c for c in sent}
+    assert "basic phrases and greetings" in by_name
+    assert "communication" not in by_name
+    assert "Landforms and physical features" in by_name["geography"]["description"]
+    assert (
+        "Political and cultural designations" in by_name["languages and countries"]["description"]
+    )
 
 
 # ---- cases that don't evaluate everything ----
@@ -265,8 +274,12 @@ def test_every_gold_transliteration_is_plain_ascii() -> None:
         assert entry.transliteration.strip() == entry.transliteration
 
 
-def test_the_arabic_case_does_not_evaluate_the_category() -> None:
-    assert all(not e.category for e in load_case("arabic-landforms").expected)
+def test_the_arabic_case_scores_landforms_as_geography_but_not_the_ambiguous_forest() -> None:
+    entries = load_case("arabic-landforms").expected
+    forest = next(e for e in entries if e.native == "forest")
+    assert forest.category == ""  # nature or geography are both defensible
+    assert forest.note
+    assert all(e.category == "geography" for e in entries if e is not forest)
 
 
 def test_the_valley_example_uses_the_form_the_word_takes_after_there_is() -> None:
@@ -288,6 +301,7 @@ async def test_the_arabic_gold_answer_scores_perfectly_through_the_real_pipeline
             part_of_speech=PartOfSpeech(e.part_of_speech),
             example_sentence=e.example_sentence,
             example_translation=e.example_translation,
+            suggested_new_category=e.category or None,
         )
         for e in case.expected
     ]

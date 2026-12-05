@@ -28,7 +28,7 @@ def _parse_categories(raw: str | None) -> list[CategoryRef]:
     except ValidationError as exc:
         raise HTTPException(
             status_code=422,
-            detail=f"`categories` must be a JSON array of {{id, name}} objects "
+            detail=f"`categories` must be a JSON array of {{id, name, description?}} objects "
             f"(at most {MAX_CATEGORIES}): {exc.error_count()} problem(s) found.",
         ) from exc
 
@@ -46,7 +46,10 @@ async def extract_vocabulary_endpoint(
     settings: Annotated[Settings, Depends(get_settings)],
     categories: Annotated[
         str | None,
-        Form(description="JSON array of the learner's existing categories: [{id, name}, ...]."),
+        Form(
+            description="JSON array of the learner's existing categories: "
+            "[{id, name, description?}, ...]. The description is optional."
+        ),
     ] = None,
 ) -> ExtractVocabularyResponse:
     category_refs = _parse_categories(categories)
